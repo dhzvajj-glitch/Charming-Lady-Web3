@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- 讓手機狀態列顏色同步 -->
+    <meta name="theme-color" content="#583C6C">
+    <title>魅力夫人 | 高端新中式女裝展示</title>
+    
+    <!-- 引入高品質字體與動畫庫 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        let historyStack = ['home'];
+        let currentCategory = '全部品類';
+
+        // 【商品數據庫】 - 這裡就是你以後管理商品的地方
+        const myProducts = [
+            { 
+                id: 84, 
+                title: "古銅色雞心領内搭_00165", 
+                categories: ["内搭款"], 
+                price: "1,500", 
+                images: [
+                    "https://i.postimg.cc/FsZKxcPz/3-(2).jpg",
+                    "https://i.postimg.cc/m2wrSMdD/3-(1).jpg",
+                    "https://i.postimg.cc/DygzcsCW/3-(4).jpg",
+                    "https://i.postimg.cc/L6TsVfyY/3-(3).jpg"
+                ]
+            },
+            { 
+                id: 86, 
+                title: "人字紋橘黃闊腿褲_00199", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/xdz4sny7/62-(2).jpg",
+                    "https://i.postimg.cc/1t1Y22vV/62-(3).jpg",
+                    "https://i.postimg.cc/GhmgWkxK/62-(4).jpg",
+                    "https://i.postimg.cc/3JxfsgFq/62-(1).jpg"
+                ]
+            },
+            { 
+                id: 85, 
+                title: "千里江山圖傘狀背心_00021", 
+                categories: ["背心款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/DyySHB40/55-(2).jpg",
+                    "https://i.postimg.cc/X77rmQBJ/55-(1).jpg",
+                    "https://i.postimg.cc/X77rmQBp/55-(5).jpg",
+                    "https://i.postimg.cc/QxxFw0KV/55-(3).jpg"
+                ]
+            },
+            { 
+                id: 83, 
+                title: "孔雀藍樓閣雙面穿絲毛背心_00292", 
+                categories: ["背心款","特惠款"], 
+                price: "3,000", 
+                images: [
+                    "https://i.postimg.cc/zB7JkYj4/15-(4).jpg",
+                    "https://i.postimg.cc/MT5WYJD1/15-(3).jpg",
+                    "https://i.postimg.cc/769xNrVN/15-(2).jpg",
+                    "https://i.postimg.cc/50gxmW37/15-(1).jpg"
+                ]
+            },
+            { 
+                id: 82, 
+                title: "孔雀藍龜裂紋真絲香雲紗洋裝_00191", 
+                categories: ["洋裝款"], 
+                price: "6,000", 
+                images: [
+                    "https://i.postimg.cc/d0j01yzt/74-(2).jpg",
+                    "https://i.postimg.cc/R0L0FHjM/74-(3).jpg",
+                    "https://i.postimg.cc/hG1GjdHt/74-(4).jpg",
+                    "https://i.postimg.cc/d0j01yz2/74-(5).jpg",
+                    "https://i.postimg.cc/VNWN6C3s/74-(1).jpg"
+                ]
+            },
+            { 
+                id: 81, 
+                title: "定製款幻彩藍白亮片刺繡禮服_00053", 
+                categories: ["禮服款"], 
+                price: "7,500", 
+                images: [
+                    "https://i.postimg.cc/9f6htFZQ/83-(1).jpg",
+                    "https://i.postimg.cc/TPz6qYgY/83-(2).jpg"
+                ]
+            },
+            { 
+                id: 80, 
+                title: "定製款白色立體亮片刺繡禮服_00320", 
+                categories: ["禮服款"], 
+                price: "8,500", 
+                images: [
+                    "https://i.postimg.cc/FznG31kC/85-(1).jpg",
+                    "https://i.postimg.cc/J0hPsj0f/85-(2).jpg"
+                ]
+            },
+            { 
+                id: 79, 
+                title: "定製款真絲歐根紗緞滿繡黃色外披_00180", 
+                categories: ["外披款"], 
+                price: "6,000", 
+                images: [
+                    "https://i.postimg.cc/2y49RCq5/77-(5).jpg",
+                    "https://i.postimg.cc/vTR2N4ZL/77-(3).jpg",
+                    "https://i.postimg.cc/fyxqnMV2/77-(2).jpg",
+                    "https://i.postimg.cc/4yC2SYx1/77-(4).jpg",
+                    "https://i.postimg.cc/T18N4K3B/77-(1).jpg"
+                ]
+            },
+            { 
+                id: 78, 
+                title: "復古棕闊腿褲_00200", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/4xC4LNz7/63-(1).jpg",
+                    "https://i.postimg.cc/RZrCsVct/63-(4).jpg",
+                    "https://i.postimg.cc/13xRC5pN/63-(2).jpg",
+                    "https://i.postimg.cc/pLNVGXD5/63-(3).jpg"
+                ]
+            },
+            { 
+                id: 77, 
+                title: "復古綠雞心領内搭_00162", 
+                categories: ["内搭款"], 
+                price: "1,500", 
+                images: [
+                    "https://i.postimg.cc/44v4JVRb/9-(1).jpg",
+                    "https://i.postimg.cc/DfQf2L3J/9-(4).jpg",
+                    "https://i.postimg.cc/FFbF93XV/9-(2).jpg",
+                    "https://i.postimg.cc/SQLQyCb9/9-(3).jpg"
+                ]
+            },
+            { 
+                id: 76, 
+                title: "提夫尼藍絲毛刺繡背心_00158", 
+                categories: ["背心款"], 
+                price: "4,500", 
+                images: [
+                    "https://i.postimg.cc/FRjBjLML/46-(2).jpg",
+                    "https://i.postimg.cc/bJQBQt72/46-(3).jpg",
+                    "https://i.postimg.cc/RFcDcHkR/46-(4).jpg",
+                    "https://i.postimg.cc/gJvTvZCR/46-(1).jpg"
+                ]
+            },
+            { 
+                id: 75, 
+                title: "橘色法繡背心_00166", 
+                categories: ["背心款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/rwMrVMH0/57-(1).jpg",
+                    "https://i.postimg.cc/VkmCfmh5/57-(2).jpg",
+                    "https://i.postimg.cc/NjBHsBnK/57-(4).jpg",
+                    "https://i.postimg.cc/Bn4KS4z8/57-(3).jpg"
+                ]
+            },
+            { 
+                id: 74, 
+                title: "橘黃色闊腿褲_00201", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/k4GTtCYX/64-(1).jpg",
+                    "https://i.postimg.cc/bJrm2PV9/64-(2).jpg",
+                    "https://i.postimg.cc/d135TFN2/64-(3).jpg",
+                    "https://i.postimg.cc/XJPQfPtL/64-(4).jpg"
+                ]
+            },
+            { 
+                id: 73, 
+                title: "水綠色闊腿褲_00186", 
+                categories:["裙褲款"],  
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/FRJNSk6b/72-(4).jpg",
+                    "https://i.postimg.cc/qRC4K6F8/72-(2).jpg",
+                    "https://i.postimg.cc/Bb9sBQWV/72-(1).jpg",
+                    "https://i.postimg.cc/0jRx02g3/72-(3).jpg"
+                ]
+            },
+            { 
+                id: 72, 
+                title: "粉色真絲歐根紗蕾絲刺繡短外套_00031", 
+                categories: ["外套款"], 
+                price: "3,000", 
+                images: [
+                    "https://i.postimg.cc/VL14HcLK/36-(1).jpg",
+                    "https://i.postimg.cc/sDyK0RD6/36-(4).jpg",
+                    "https://i.postimg.cc/QxsSnrx0/36-(3).jpg",
+                    "https://i.postimg.cc/9FV1NjFx/36-(2).jpg"
+                ]
+            },
+            { 
+                id: 71, 
+                title: "水藍色真絲歐根紗蕾絲刺繡短外套_00157", 
+                categories: ["外套款"], 
+                price: "3,000", 
+                images: [
+                    "https://i.postimg.cc/V6mdP4rb/34-(2).jpg",
+                    "https://i.postimg.cc/NMB5vb9y/34-(3).jpg",
+                    "https://i.postimg.cc/76wfrXG6/34-(1).jpg",
+                    "https://i.postimg.cc/76wfrXGJ/34-(4).jpg"
+                ]
+            },
+            { 
+                id: 70, 
+                title: "泡泡袖亮片刺繡禮服_00085", 
+                categories: ["禮服款","特惠款"], 
+                price: "1,500", 
+                images: [
+                    "https://i.postimg.cc/Y0gfG8kx/84-(1).jpg",
+                    "https://i.postimg.cc/PJZzpKhQ/84-(2).jpg"
+                ]
+            },
+            { 
+                id: 69, 
+                title: "灰紫色闊腿褲_00184", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/R0gzyQkX/73-(1).jpg",
+                    "https://i.postimg.cc/sX1RrGyd/73-(3).jpg",
+                    "https://i.postimg.cc/RFqzBJmG/73-(2).jpg",
+                    "https://i.postimg.cc/qRYHMBMk/73-(4).jpg"
+                ]
+            },
+            { 
+                id: 68, 
+                title: "白色樹皮紋花苞裙_00151", 
+                categories: ["裙褲款"], 
+                price: "2,000", 
+                images: [
+                    "https://i.postimg.cc/sDTS9M6c/24-(1).jpg",
+                    "https://i.postimg.cc/m2mMNPXp/24-(4).jpg",
+                    "https://i.postimg.cc/Kv0Lr1qW/24-(3).jpg",
+                    "https://i.postimg.cc/TYtmqK7k/24-(2).jpg"
+                ]
+            },
+            { 
+                id: 67, 
+                title: "真絲人絲紫綠色背心_00253", 
+                categories: ["背心款","特惠款"],
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/9XNRt716/50-(1).jpg",
+                    "https://i.postimg.cc/ZYDBFdVm/50-(3).jpg",
+                    "https://i.postimg.cc/PfFpzw2s/50-(2).jpg",
+                    "https://i.postimg.cc/05HMdwc9/50-(4).jpg"
+                ]
+            },
+            { 
+                id: 66, 
+                title: "真絲人絲香雲紗古銅色闊腿褲_00164", 
+                categories: ["裙褲款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/nzqdWV8k/20-(1).jpg",
+                    "https://i.postimg.cc/pTK0SVNn/20-(2).jpg",
+                    "https://i.postimg.cc/j5y81qVc/20-(4).jpg",
+                    "https://i.postimg.cc/SscZPQ0G/20-(3).jpg"
+                ]
+            },
+            { 
+                id:65, 
+                title: "真絲人絲香雲紗復古綠闊腿褲_00161", 
+                categories: ["裙褲款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/pXJwTZ6s/21-(4).jpg",
+                    "https://i.postimg.cc/7YnF6VWT/21-(2).jpg",
+                    "https://i.postimg.cc/DyP9ZgMC/21-(3).jpg",
+                    "https://i.postimg.cc/5NSh03R5/21-(1).jpg"
+                ]
+            },
+            { 
+                id: 64, 
+                title: "真絲人絲香雲紗油畫星空洋裝_00131", 
+                categories: ["洋裝款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/tRLG1Jkr/37-(2).jpg",
+                    "https://i.postimg.cc/SQwbXRdD/37-(1).jpg",
+                    "https://i.postimg.cc/mZ0Wckjp/37-(4).jpg",
+                    "https://i.postimg.cc/Vs3PSvgG/37-(3).jpg"
+                ]
+            },
+            { 
+                id: 63, 
+                title: "真絲人絲香雲紗油畫豐收圖騰外披_00125", 
+                categories: ["外披款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/wj1qCZwh/41-(3).jpg",
+                    "https://i.postimg.cc/T3KdzFtg/41-(1).jpg",
+                    "https://i.postimg.cc/VkJfxpKg/41-(2).jpg",
+                    "https://i.postimg.cc/FHYrM8TG/41-(4).jpg"
+                ]
+            },
+            { 
+                id: 62, 
+                title: "真絲人絲香雲紗油畫豐收圖騰外披_00138", 
+                categories: ["外披款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/fTW1Fd82/43-(2).jpg",
+                    "https://i.postimg.cc/m2ZKq9mV/43-(3).jpg",
+                    "https://i.postimg.cc/ncVN5m3w/43-(1).jpg",
+                    "https://i.postimg.cc/WbpxKZ5y/43-(4).jpg"
+                ]
+            },
+            { 
+                id: 61, 
+                title: "真絲人絲香雲紗油畫豐收圖騰洋裝_00137", 
+                categories: ["洋裝款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/Wp0JKFdV/39-(4).jpg",
+                    "https://i.postimg.cc/QCg9WP2z/39-(1).jpg",
+                    "https://i.postimg.cc/Df1bDJSK/39-(2).jpg",
+                    "https://i.postimg.cc/J03DBgfg/39-(3).jpg"
+                ]
+            },
+            { 
+                id: 60, 
+                title: "真絲人絲香雲紗油畫豐收圖騰洋裝_00139", 
+                categories: ["洋裝款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/Px42z3nJ/38-(1).jpg",
+                    "https://i.postimg.cc/1tHJcC1z/38-(3).jpg",
+                    "https://i.postimg.cc/d1B4mHc7/38-(4).jpg",
+                    "https://i.postimg.cc/rmJQCn2D/38-(2).jpg"
+                ]
+            },
+            { 
+                id: 59, 
+                title: "真絲人絲香雲紗紅底黑竹葉外披_00196", 
+                categories: ["外披款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/NfHPm7bp/78-(5).jpg",
+                    "https://i.postimg.cc/kGk1LBM1/78-(1).jpg",
+                    "https://i.postimg.cc/BZyVjw5j/78-(3).jpg",
+                    "https://i.postimg.cc/QNPyFngd/78-(2).jpg",
+                    "https://i.postimg.cc/1RTj8Y0X/78-(4).jpg"
+                ]
+            },
+            { 
+                id: 58, 
+                title: "真絲人絲香雲紗紫色鳶尾花闊腿褲_00167", 
+                categories: ["裙褲款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/5N23BSt0/19-(5).jpg",
+                    "https://i.postimg.cc/zDj7HcqR/19-(6).jpg",
+                    "https://i.postimg.cc/tC453Ngg/19-(7).jpg",
+                    "https://i.postimg.cc/bNwTx9vd/19-(8).jpg"
+                ]
+            },
+            { 
+                id: 57, 
+                title: "真絲人絲香雲紗芥末綠花苞外披_00195", 
+                categories: ["外披款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/6pTVC99R/76-(2).jpg",
+                    "https://i.postimg.cc/jSC6ysR9/76-(1).jpg",
+                    "https://i.postimg.cc/YCV63J99/76-(3).jpg",
+                    "https://i.postimg.cc/6Qvd1Y2h/76-(5).jpg",
+                    "https://i.postimg.cc/3x6XBPRm/76-(4).jpg"
+                ]
+            },
+            { 
+                id: 56, 
+                title: "真絲人絲香雲紗藍色星辰短外套_00036", 
+                categories: ["外套款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/T249cWWM/1-(2).jpg",
+                    "https://i.postimg.cc/MZFDYjf4/1-(3).jpg",
+                    "https://i.postimg.cc/3rcBZDDH/1-(4).jpg",
+                    "https://i.postimg.cc/bYBTR22X/1-(1).jpg"
+                ]
+            },
+            { 
+                id: 55, 
+                title: "真絲人絲香雲紗藍色星辰背心_00024", 
+                categories: ["背心款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/Tww1yPjK/7-(1).jpg",
+                    "https://i.postimg.cc/d11370RD/7-(2).jpg",
+                    "https://i.postimg.cc/HxxnJL08/7-(4).jpg",
+                    "https://i.postimg.cc/W33zD4mh/7-(3).jpg"
+                ]
+            },
+            { 
+                id: 54, 
+                title: "真絲人絲香雲紗藍色星辰闊腿褲_00159", 
+                categories: ["裙褲款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/PxfhX7tN/23-(3).jpg",
+                    "https://i.postimg.cc/4d4Zf0J7/23-(4).jpg",
+                    "https://i.postimg.cc/rmycVH8R/23-(1).jpg",
+                    "https://i.postimg.cc/NMGYsngj/23-(2).jpg"
+                ]
+            },
+            { 
+                id: 53, 
+                title: "真絲人絲香雲紗藍色花海洋裝_00134", 
+                categories: ["洋裝款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/CK0GPGN0/42-(1).jpg",
+                    "https://i.postimg.cc/LsStCtTM/42-(2).jpg",
+                    "https://i.postimg.cc/PqHW3W4J/42-(3).jpg",
+                    "https://i.postimg.cc/fbsc2cKJ/42-(4).jpg"
+                ]
+            },
+            { 
+                id: 52, 
+                title: "真絲人絲香雲紗鳳尾花傘狀背心_00023", 
+                categories: ["背心款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/SKN2Fdv9/4-(4).jpg",
+                    "https://i.postimg.cc/2SxbKM2W/4-(1).jpg",
+                    "https://i.postimg.cc/258bRGKv/4-(2).jpg",
+                    "https://i.postimg.cc/ZqKBtHMy/4-(3).jpg"
+                ]
+            },
+            { 
+                id: 51, 
+                title: "真絲人絲香雲紗鳳尾花闊腿褲_00160", 
+                categories: ["裙褲款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/DzwnFDf4/22-(1).jpg",
+                    "https://i.postimg.cc/wBjgHPxj/22-(3).jpg",
+                    "https://i.postimg.cc/GpmdrN38/22-(4).jpg",
+                    "https://i.postimg.cc/fbRDZFW3/22-(2).jpg"
+                ]
+            },
+            { 
+                id: 50, 
+                title: "真絲人絲香雲紗鳶尾花外披_00126", 
+                categories: ["外披款"],  
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/762fXx9J/44-(4).jpg",
+                    "https://i.postimg.cc/TPSKryVb/44-(2).jpg",
+                    "https://i.postimg.cc/DZX8526s/44-(1).jpg",
+                    "https://i.postimg.cc/4d9mwJP6/44-(3).jpg"
+                ]
+            },
+            { 
+                id: 49, 
+                title: "真絲歐根紗杏花樹短外套_00033", 
+                categories: ["外套款","特惠款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/L8gb6LQW/49-(2).jpg",
+                    "https://i.postimg.cc/Dw4MyLpp/49-(4).jpg",
+                    "https://i.postimg.cc/Z5vMKpDz/49-(3).jpg",
+                    "https://i.postimg.cc/qv65MyZk/49-(1).jpg"
+                ]
+            },
+            { 
+                id: 48, 
+                title: "真絲歐根紗滿繡淺黃外披_00181", 
+                categories: ["外披款"],  
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/Nfb7RMSW/59-(1).jpg",
+                    "https://i.postimg.cc/28C7qvcV/59-(3).jpg",
+                    "https://i.postimg.cc/YCs6yPpG/59-(5).jpg",
+                    "https://i.postimg.cc/jdR4WNgH/59-(4).jpg",
+                    "https://i.postimg.cc/Dy5d1ZRh/59-(2).jpg"
+                ]
+            },
+            { 
+                id: 47, 
+                title: "真絲歐根紗滿繡白色外披_00182", 
+                categories: ["外披款"], 
+                price: "6,500", 
+                images: [
+                    "https://i.postimg.cc/hGVB3H9r/60-(4).jpg",
+                    "https://i.postimg.cc/9Q62bWqr/60-(1).jpg",
+                    "https://i.postimg.cc/W40vfQMS/60-(5).jpg",
+                    "https://i.postimg.cc/k5Wmhkxj/60-(2).jpg",
+                    "https://i.postimg.cc/htknsS7M/60-(3).jpg"
+                ]
+            },
+            { 
+                id: 46, 
+                title: "真絲歐根紗滿繡黃色外披_00189", 
+                categories: ["外披款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/4x1HnDfz/7-(3).png",
+                    "https://i.postimg.cc/Y2TK5jwJ/7-(6).jpg",
+                    "https://i.postimg.cc/Xv7G5sqc/7.jpg",
+                    "https://i.postimg.cc/VNLrtKvt/7-(4).jpg",
+                    "https://i.postimg.cc/Njx2L3sb/7-(5).jpg"
+                ]
+            },
+            { 
+                id: 45, 
+                title: "真絲紅雲紗洋裝_00192", 
+                categories: ["洋裝款"], 
+                price: "4,500", 
+                images: [
+                    "https://i.postimg.cc/L69nZNHq/81-(2).jpg",
+                    "https://i.postimg.cc/c4F67wHr/81-(6).jpg",
+                    "https://i.postimg.cc/hPDf7pSf/81-(3).jpg",
+                    "https://i.postimg.cc/MK6vjdWn/81-(1).jpg",
+                    "https://i.postimg.cc/02kbJc8M/81-(4).jpg",
+                    "https://i.postimg.cc/4NWnvVdy/81-(5).jpg"
+                ]
+            },
+            { 
+                id: 44, 
+                title: "真絲老油皮紅雲紗闊腿褲_00202", 
+                categories: ["裙褲款"], 
+                price: "6,000", 
+                images: [
+                    "https://i.postimg.cc/wjxLBVGm/65-(4).jpg",
+                    "https://i.postimg.cc/7ZP0LVW3/65-(3).jpg",
+                    "https://i.postimg.cc/3xrmwBcm/65-(1).jpg",
+                    "https://i.postimg.cc/BnZHvgVF/65-(2).jpg"
+                ]
+            },
+            { 
+                id: 43, 
+                title: "真絲香雲紗復古牡丹外披_00193", 
+                categories: ["外披款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/B6d2QP8x/61-(1).jpg",
+                    "https://i.postimg.cc/ZR16Kv95/61-(2).jpg",
+                    "https://i.postimg.cc/cHVf4tKf/61-(4).jpg",
+                    "https://i.postimg.cc/ZR16Kv9n/61-(3).jpg",
+                    "https://i.postimg.cc/L5LLq4fQ/61-(5).jpg"
+                ]
+            },
+            { 
+                id: 42, 
+                title: "米白色提花外套_00142", 
+                categories: ["外套款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/hPpdtHRb/8-(1).jpg",
+                    "https://i.postimg.cc/fTB9R6QY/8-(2).jpg",
+                    "https://i.postimg.cc/yYvZ8wCh/8-(3).jpg",
+                    "https://i.postimg.cc/15Jq3L1p/8-(4).jpg"
+                ]
+            },
+            { 
+                id: 41, 
+                title: "米白色提花花苞裙_00147", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/KY6LCnxF/17-(1).jpg",
+                    "https://i.postimg.cc/CK3D9jSS/17-(4).jpg",
+                    "https://i.postimg.cc/HLq5FQdm/17-(2).jpg",
+                    "https://i.postimg.cc/XvRFtw4b/17-(3).jpg"
+                ]
+            },
+            { 
+                id: 40, 
+                title: "米白色提花闊腿褲_00313", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/XqZ89VjV/25-(2).jpg",
+                    "https://i.postimg.cc/C5ZNbFhg/25-(3).jpg",
+                    "https://i.postimg.cc/sxBc5Vj3/25-(4).jpg",
+                    "https://i.postimg.cc/nrskqHFt/25-(1).jpg"
+                ]
+            },
+            { 
+                id: 39, 
+                title: "粉白浮雕提花外套_00154", 
+                categories: ["外套款"], 
+                price: "2,800", 
+                images: [
+                    "https://i.postimg.cc/SsqfWMS1/56-(3).jpg",
+                    "https://i.postimg.cc/63wfdvWj/56-(1).jpg",
+                    "https://i.postimg.cc/ydByFZ1r/56-(5).jpg",
+                    "https://i.postimg.cc/1tPrpqRs/56-(1).png"
+                ]
+            },
+            { 
+                id: 38, 
+                title: "粉白浮雕提花背心_00170", 
+                categories: ["背心款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/6ppCVBfZ/47-(7).jpg",
+                    "https://i.postimg.cc/650dG8nr/47-(5).jpg",
+                    "https://i.postimg.cc/mgg73TyM/47-(6).jpg",
+                    "https://i.postimg.cc/XYY9Knks/47-(5).png"
+                ]
+            },
+            { 
+                id: 37, 
+                title: "粉白色浮雕提花花苞褲_00148", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/Bns15qN4/18-(1).jpg",
+                    "https://i.postimg.cc/Bns15qNW/18-(2).jpg",
+                    "https://i.postimg.cc/FHmJb9GK/18-(3).jpg",
+                    "https://i.postimg.cc/N0C9wRtv/18-(1).png"
+                ]
+            },
+            { 
+                id: 36, 
+                title: "粉紫色浮雕提花外套_00172", 
+                categories: ["外套款"], 
+                price: "2,800", 
+                images: [
+                    "https://i.postimg.cc/1tf7gFJY/53-(1).jpg",
+                    "https://i.postimg.cc/438FNPbQ/53-(2).jpg",
+                    "https://i.postimg.cc/C1XPbK2k/53-(3).jpg",
+                    "https://i.postimg.cc/sxWnmrF4/53-(4).jpg"
+                ]
+            },
+            { 
+                id: 35, 
+                title: "粉紫色闊腿褲_00183", 
+                categories: ["裙褲款"],  
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/NM1jKPLS/67-(1).jpg",
+                    "https://i.postimg.cc/qR8vNZgY/67-(2).jpg",
+                    "https://i.postimg.cc/gjmk8q6K/67-(3).jpg",
+                    "https://i.postimg.cc/8cNPMBrH/67-(4).jpg"
+                ]
+            },
+            { 
+                id: 34, 
+                title: "粉色真絲歐根紗外套_00039", 
+                categories: ["外套款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/XYvSZzmk/35-(1).jpg",
+                    "https://i.postimg.cc/bwvcGBWZ/35-(2).jpg",
+                    "https://i.postimg.cc/XYvSZzmc/35-(3).jpg",
+                    "https://i.postimg.cc/MpG2cFNY/35-(4).jpg"
+                ]
+            },
+            { 
+                id: 33, 
+                title: "粉色絲毛刺繡背心_00144", 
+                categories: ["背心款","特惠款"], 
+                price: "2,000", 
+                images: [
+                    "https://i.postimg.cc/tgfdC8Pv/6-(5).jpg",
+                    "https://i.postimg.cc/R081V2fG/6-(1).jpg",
+                    "https://i.postimg.cc/tgfdC8PS/6-(4).jpg",
+                    "https://i.postimg.cc/zfMwX4Wd/6-(2).jpg"
+                ]
+            },
+            { 
+                id: 32, 
+                title: "粉色絲毛背心_00145", 
+                categories: ["背心款","特惠款"], 
+                price: "2,000", 
+                images: [
+                    "https://i.postimg.cc/gcykS6Yv/54-(3).jpg",
+                    "https://i.postimg.cc/D0cv8Rjh/54-(1).jpg",
+                    "https://i.postimg.cc/NG8fJrgp/54-(4).jpg",
+                    "https://i.postimg.cc/DfQyjb2x/54-(2).jpg"
+                ]
+            },
+            { 
+                id: 31, 
+                title: "紅底黑竹葉雙面穿絲毛背心_00298", 
+                categories: ["背心款","特惠款"], 
+                price: "3,000", 
+                images: [
+                    "https://i.postimg.cc/sDDJmPVW/14-(2).jpg",
+                    "https://i.postimg.cc/vHHvh7QW/14-(1).jpg",
+                    "https://i.postimg.cc/rFnNPdmj/14-(4).jpg",
+                    "https://i.postimg.cc/QxxqmgXv/14-(3).jpg"
+                ]
+            },
+            { 
+                id: 30, 
+                title: "紅色金絲浮雕提花花苞褲_00175", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/L6gqFJQ2/19-(2).jpg",
+                    "https://i.postimg.cc/YqL4Bvn5/19-(1).jpg",
+                    "https://i.postimg.cc/wTRtY14x/19-(4).jpg",
+                    "https://i.postimg.cc/hPQJRXZD/19-(3).jpg"
+                ]
+            },
+            { 
+                id: 29, 
+                title: "紫色鳶尾花外披_00124", 
+                categories: ["外披款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/gkvqvtyF/40-(2).jpg",
+                    "https://i.postimg.cc/pXDYDcQM/40-(4).jpg",
+                    "https://i.postimg.cc/FsjgjCb4/40-(3).jpg",
+                    "https://i.postimg.cc/sDp9pHPR/40-(1).jpg"
+                ]
+            },
+            { 
+                id: 28, 
+                title: "紫色鳶尾花雞心領內搭_00168", 
+                categories: ["內搭款"], 
+                price: "1,500", 
+                images: [
+                    "https://i.postimg.cc/s2cXTWf9/5-(4).jpg",
+                    "https://i.postimg.cc/rpcsGjTV/5-(3).jpg",
+                    "https://i.postimg.cc/MGDT9BZ7/5-(2).jpg",
+                    "https://i.postimg.cc/JhqnpX7q/5-(1).jpg"
+                ]
+            },
+            { 
+                id: 27, 
+                title: "紫藍色樹皮紋闊腿褲_00198", 
+                categories: ["裙褲款"], 
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/8cQf36r8/68-(4).jpg",
+                    "https://i.postimg.cc/nrb95D9N/68-(1).jpg",
+                    "https://i.postimg.cc/WzGqP105/68-(3).jpg",
+                    "https://i.postimg.cc/J0VHgkHf/68-(2).jpg"
+                ]
+            },
+            { 
+                id: 26, 
+                title: "紫藍色金絲提花外套_00169", 
+                categories: ["外套款"], 
+                price: "2,800", 
+                images: [
+                    "https://i.postimg.cc/XYsTpnn5/51-(1).jpg",
+                    "https://i.postimg.cc/bwy7yZft/51-(2).jpg",
+                    "https://i.postimg.cc/cLFVrdd7/51-(3).jpg",
+                    "https://i.postimg.cc/ht2HfKK3/51-(4).jpg"
+                ]
+            },
+            { 
+                id: 25, 
+                title: "紫邊睡蓮雙面穿絲毛背心_00294", 
+                categories: ["背心款","特惠款"], 
+                price: "3,000", 
+                images: [
+                    "https://i.postimg.cc/76Fp7sv3/12-(3).jpg",
+                    "https://i.postimg.cc/FRM2cWtb/12-(2).jpg",
+                    "https://i.postimg.cc/Hxqf5ZG9/12-(4).jpg",
+                    "https://i.postimg.cc/rmBvWn6C/12-(5).jpg"
+                ]
+            },
+            { 
+                id: 24, 
+                title: "絲毛刺繡背心_00143", 
+                categories: ["背心款","特惠款"], 
+                price: "2,000", 
+                images: [
+                    "https://i.postimg.cc/Vv0cQ6T2/86-(1).jpg",
+                    "https://i.postimg.cc/G2515YMP/86-(3).jpg",
+                    "https://i.postimg.cc/WzqPL3Cc/86-(4).jpg",
+                    "https://i.postimg.cc/2yLfR6Js/86-(2).jpg"
+                ]
+            },
+            { 
+                id: 23, 
+                title: "暖黃色真絲歐根紗刺繡襯衫_00257", 
+                categories: ["內搭款"], 
+                price: "2,800",
+                images: [
+                    "https://i.postimg.cc/R0KxLB0t/31-(4).jpg",
+                    "https://i.postimg.cc/7L0rnkLh/31-(1).jpg",
+                    "https://i.postimg.cc/DzL3PTz4/31-(3).jpg",
+                    "https://i.postimg.cc/JhZC5LhB/31-(2).jpg"
+                ]
+            },
+            { 
+                id: 22, 
+                title: "淺綠色真絲歐根紗刺繡襯衫_00019", 
+                categories: ["內搭款"], 
+                price: "2,800",
+                images: [
+                    "https://i.postimg.cc/52zBx70k/29-(3).jpg",
+                    "https://i.postimg.cc/cL3Rs9Hb/29-(4).jpg",
+                    "https://i.postimg.cc/HkMwpZx6/29-(2).jpg",
+                    "https://i.postimg.cc/HkMwpZxS/29-(1).jpg"
+                ]
+            },
+            { 
+                id: 21, 
+                title: "白色真絲歐根紗刺繡襯衫_00258", 
+                categories: ["內搭款"], 
+                price: "2,800",
+                images: [
+                    "https://i.postimg.cc/GtZ4VRkH/28-(8).jpg",
+                    "https://i.postimg.cc/mk0PJ4Qh/28-(3).jpg",
+                    "https://i.postimg.cc/qq9NSr84/28-(2).jpg",
+                    "https://i.postimg.cc/T1ZKFxrR/28-(1).jpg"
+                ]
+            },
+            { 
+                id: 20, 
+                title: "肉粉色真絲歐根紗刺繡襯衫_00018", 
+                categories: ["內搭款"], 
+                price: "2,800", 
+                images: [
+                    "https://i.postimg.cc/CMDnnBYS/30-(2).jpg",
+                    "https://i.postimg.cc/44tHH7ZT/30-(1).jpg",
+                    "https://i.postimg.cc/qBn66h0p/30-(4).jpg",
+                    "https://i.postimg.cc/SQ8YY2qq/30-(3).jpg"
+                ]
+            },
+            { 
+                id: 19, 
+                title: "綠色龜裂紋真絲香雲紗洋裝_00190", 
+                categories: ["洋裝款"], 
+                price: "6,000", 
+                images: [
+                    "https://i.postimg.cc/rwt08zVG/75-(3).jpg",
+                    "https://i.postimg.cc/J4FHVjWY/75-(1).jpg",
+                    "https://i.postimg.cc/zGRbJ3zh/75-(2).jpg",
+                    "https://i.postimg.cc/FszkBDwp/75-(4).jpg",
+                    "https://i.postimg.cc/3w5yW7Nf/75-(5).jpg"
+                ]
+            },
+            { 
+                id: 18, 
+                title: "綠色龜裂紋真絲香雲紗闊腿褲_00185", 
+                categories: ["裙褲款"], 
+                price: "5,000", 
+                images: [
+                    "https://i.postimg.cc/NfCJ3CFq/71-(2).jpg",
+                    "https://i.postimg.cc/5NK7hKyW/71-(1).jpg",
+                    "https://i.postimg.cc/6p7jtV4y/71-(3).jpg",
+                    "https://i.postimg.cc/5N2KkW4c/71-(4).jpg"
+                ]
+            },
+            { 
+                id: 17, 
+                title: "綠邊暈染雙面穿絲毛背心_00296", 
+                categories: ["背心款","特惠款"], 
+                price: "3,000", 
+                images: [
+                    "https://i.postimg.cc/tCVKqHxv/11-(1).jpg",
+                    "https://i.postimg.cc/rFtBVLrQ/11-(2).jpg",
+                    "https://i.postimg.cc/CLf3hVqX/11-(4).jpg",
+                    "https://i.postimg.cc/02JTkqw3/11-(3).jpg"
+                ]
+            },
+            { 
+                id: 16, 
+                title: "綠邊藍花雙面穿絲毛背心_00293", 
+                categories: ["背心款","特惠款"], 
+                price: "3,000", 
+                images: [
+                    "https://i.postimg.cc/J0FGBkx9/13-(4).jpg",
+                    "https://i.postimg.cc/8cc75HRx/13-(3).jpg",
+                    "https://i.postimg.cc/VvhdbC4y/13-(2).jpg",
+                    "https://i.postimg.cc/2ytVBZGs/13-(1).jpg"
+                ]
+            },
+            { 
+                id: 15, 
+                title: "老錢風棉麻黃色闊腿褲_00197", 
+                categories: ["裙褲款"],
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/bJMdcj7x/69-(3).jpg",
+                    "https://i.postimg.cc/VvCvzVwV/69.jpg",
+                    "https://i.postimg.cc/D0X07MF2/69-(4).jpg",
+                    "https://i.postimg.cc/PJwJdRhX/69-(2).jpg"
+                ]
+            },
+            { 
+                id: 14, 
+                title: "荷葉領米白色打底衫_00008", 
+                categories: ["內搭款"], 
+                price: "1,500", 
+                images: [
+                    "https://i.postimg.cc/fbM6bJ4n/52-(3).jpg",
+                    "https://i.postimg.cc/JzNfmj2p/52-(1).jpg",
+                    "https://i.postimg.cc/9Qd6VykV/52-(2).jpg",
+                    "https://i.postimg.cc/zfq9fVmq/52-(4).jpg"
+                ]
+            },
+            { 
+                id: 13, 
+                title: "荷葉領粉色打底衫_00009", 
+                categories: ["內搭款"], 
+                price: "1,500", 
+                images: [
+                    "https://i.postimg.cc/Z5jTyZC9/28-(4).jpg",
+                    "https://i.postimg.cc/52pxF16F/28-(6).jpg",
+                    "https://i.postimg.cc/0yZ8JxbS/28-(7).jpg",
+                    "https://i.postimg.cc/qvQkC0z3/28-(5).jpg"
+                ]
+            },
+            { 
+                id: 12, 
+                title: "荷葉領紫色打底衫_00007", 
+                categories: ["內搭款"], 
+                price: "1,500",
+                images: [
+                    "https://i.postimg.cc/FHXv6zJY/33-(4).jpg",
+                    "https://i.postimg.cc/NjvtnFry/33-(2).jpg",
+                    "https://i.postimg.cc/cLGWzC8t/33-(1).jpg",
+                    "https://i.postimg.cc/rw2THst0/33-(3).jpg"
+                ]
+            },
+            { 
+                id: 11, 
+                title: "荷葉領鵝黃色打底衫_00155", 
+                categories: ["內搭款"], 
+                price: "1,500", 
+                images: [
+                    "https://i.postimg.cc/J08gqD2p/32-(4).jpg",
+                    "https://i.postimg.cc/4yGM57SB/32-(2).jpg",
+                    "https://i.postimg.cc/sxz8cQNn/32-(3).jpg",
+                    "https://i.postimg.cc/rsTbJ0Pn/32-(1).jpg"
+                ]
+            },
+            { 
+                id: 10, 
+                title: "蕾絲花邊醋酸短款打底衫_00179", 
+                categories: ["內搭款"], 
+                price: "1,500", 
+                images: [
+                    "https://i.postimg.cc/vZM0Nxbx/82-(2).jpg",
+                    "https://i.postimg.cc/g2dgTLmH/82-(3).jpg",
+                    "https://i.postimg.cc/28nHG7R7/82-(1).jpg",
+                    "https://i.postimg.cc/x1Y64NnR/82-(4).jpg"
+                ]
+            },
+            { 
+                id: 9, 
+                title: "蕾絲花邊醋酸連衣打底裙_00101", 
+                categories: ["內搭款"], 
+                price: "2,000", 
+                images: [
+                    "https://i.postimg.cc/k5ySKMjV/45-(1).jpg",
+                    "https://i.postimg.cc/431cV48J/45-(3).jpg",
+                    "https://i.postimg.cc/g0Kh8cMk/45-(2).jpg",
+                    "https://i.postimg.cc/25xWhjHL/45-(4).jpg"
+                ]
+            },
+            { 
+                id: 8, 
+                title: "藍色龜裂紋真絲香雲紗闊腿褲_00188", 
+                categories: ["裙褲款"],
+                price: "5,000", 
+                images: [
+                    "https://i.postimg.cc/zXySgzDY/70-(3).jpg",
+                    "https://i.postimg.cc/J4sckr78/70-(2).jpg",
+                    "https://i.postimg.cc/rFDCrVVP/70-(1).jpg",
+                    "https://i.postimg.cc/pXmYFWVN/70-(4).jpg"
+                ]
+            },
+            { 
+                id: 7, 
+                title: "鎏金綠提花花苞褲_00174", 
+                categories: ["裙褲款"],
+                price: "2,500", 
+                images: [
+                    "https://i.postimg.cc/sg6DByNL/16-(4).jpg",
+                    "https://i.postimg.cc/251jhJsx/16-(3).jpg",
+                    "https://i.postimg.cc/CxPLZYQs/16-(1).jpg",
+                    "https://i.postimg.cc/cL94KZb9/16-(2).jpg"
+                ]
+            },
+            { 
+                id: 6, 
+                title: "雙面穿紫牡丹背心_00300", 
+                categories: ["背心款","特惠款"],
+                price: "3,000", 
+                images: [
+                    "https://i.postimg.cc/htt3JWzg/10-(5).jpg",
+                    "https://i.postimg.cc/fRRg3ntN/10-(1).jpg",
+                    "https://i.postimg.cc/t44m1QZp/10-(4).jpg",
+                    "https://i.postimg.cc/t44m1QZb/10-(2).jpg"
+                ]
+            },
+            { 
+                id: 5, 
+                title: "雙面穿雙宮滿繡背心_00163", 
+                categories: ["背心款","特惠款"], 
+                price: "2,000", 
+                images: [
+                    "https://i.postimg.cc/2yJg2wKm/48-(3).jpg",
+                    "https://i.postimg.cc/2yJg2wKf/48-(4).jpg",
+                    "https://i.postimg.cc/y6bq11YN/48-(1).jpg",
+                    "https://i.postimg.cc/CMQyhhLf/48-(2).jpg"
+                ]
+            },
+            { 
+                id: 4, 
+                title: "鳶尾花短外套_00029", 
+                categories: ["外套款"], 
+                price: "3,500", 
+                images: [
+                    "https://i.postimg.cc/Gp0YWv1Z/26-(4).jpg",
+                    "https://i.postimg.cc/W4RrB0P9/26-(1).jpg",
+                    "https://i.postimg.cc/KYXL6tyC/26-(5).jpg",
+                    "https://i.postimg.cc/s2FSk5rs/26-(2).jpg"
+                ]
+            },
+            { 
+                id: 1, 
+                title: "黑色剪花提花闊腿褲_00203", 
+                categories: ["裙褲款"] ,
+                price: "2,000", 
+                images: [
+                    "https://i.postimg.cc/nzby4C7Q/66-(4).jpg", 
+                    "https://i.postimg.cc/NMq365TF/66-(1).jpg",
+                    "https://i.postimg.cc/cHypRrYt/66-(2).jpg",
+                    "https://i.postimg.cc/rmXB1KWd/66-(3).jpg"
+
+                ]
+            },
+            { 
+                id: 2, 
+                title: "黑色真絲歐根紗刺繡襯衫_00156", 
+                categories: ["內搭款"], 
+                price: "2,800", 
+                images: [
+                    "https://i.postimg.cc/13m8xMgt/2-(4).jpg",
+                    "https://i.postimg.cc/3x8kM9yJ/2-(3).jpg",
+                    "https://i.postimg.cc/sgjMFKB2/2-(2).jpg",
+                    "https://i.postimg.cc/FHrYtGfH/2-(1).jpg"
+                ]
+            },
+            // [新增商品模板] - 移除 desc，以後只需填寫這 5 項即可！
+            { 
+                id: 3, 
+                title: "紫色鳶尾花苞外披裙_00194", 
+                categories: ["外披款"], 
+                price: "5,500", 
+                images: [
+                    "https://i.postimg.cc/rwzy6sVp/79-(4).jpg",
+                    "https://i.postimg.cc/HkjWGnYG/79-(3).jpg",
+                    "https://i.postimg.cc/hth4FvDn/79-(2).jpg",
+                    "https://i.postimg.cc/4xn4CyfT/79-(1).jpg",
+                    "https://i.postimg.cc/sg8j3zxZ/79-(5).jpg"
+
+                ]
+            }
+        ];
+
+        // 修正：補上缺失的 "背心款"，確保它會顯示在子頁上方的橫向滑動選單中
+        const categories = ["全部品類", "新品款", "定制款", "特惠款", "背心款", "旗袍款", "禮服款", "外套款", "裙褲款", "內搭款", "洋裝款", "外披款", "配飾"];
+    </script>
+
+    <style>
+        :root {
+            --brand-bg: #583C6C;          
+            --brand-nav-dark: #3D2349; 
+            --brand-accent: #EBB71C;      
+            --brand-text: #EBB71C;        
+            --brand-sub: rgba(235, 183, 28, 0.4); 
+        }
+
+        /* 物理交互優化：回彈手感 & 顏色同步 */
+        html { 
+            scroll-behavior: smooth; 
+            background-color: var(--brand-bg);
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: auto; 
+        }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--brand-bg);
+            color: var(--brand-text); 
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            touch-action: manipulation;
+            /* 禁止全域文字選取，提升App手感 */
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* [ 完美解決長按彈窗 ]：圖片不接收任何點擊/觸摸，全交給父級 div 響應 */
+        img { 
+            -webkit-user-drag: none; 
+            pointer-events: none; 
+            -webkit-touch-callout: none;
+        }
+
+        /* 導航欄 */
+        .sticky-nav {
+            background-color: var(--brand-nav-dark);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--brand-sub);
+            z-index: 100000; 
+            box-shadow: 0 6px 30px rgba(0,0,0,0.4);
+            position: fixed; top: 0; left: 0; width: 100%;
+            transform: translateZ(0); 
+        }
+
+        .sticky-sub-nav {
+            position: sticky; top: 64px; z-index: 900;
+            background-color: var(--brand-nav-dark);
+            padding: 4px 0;
+            border-bottom: 1px solid var(--brand-sub);
+        }
+
+        /* [ 交互動畫核心 ] */
+        .interact-scale {
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; display: inline-block;
+        }
+        .interact-scale:active { transform: scale(0.92); }
+
+        .nav-text-main { font-weight: 700; color: var(--brand-accent); font-size: 16px; letter-spacing: 0.1em; }
+        @media (min-width: 768px) { .nav-text-main { font-size: 22px; } }
+
+        .nav-vertical-divider { width: 1px; height: 16px; background-color: var(--brand-accent); opacity: 0.3; margin: 0 8px; }
+
+        .art-title-aligned {
+            letter-spacing: 0.9em; font-weight: 600; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            padding-left: 0.9em; display: inline-block;
+            color: var(--brand-accent);
+        }
+
+        .hero-shadow-box {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            background: transparent; border-radius: 4px; overflow: hidden; position: relative;
+        }
+
+        .hero-sub-text {
+            font-size: 11px; letter-spacing: 1.3em; padding-left: 1.3em; color: var(--brand-accent);
+            opacity: 0.8; font-weight: 600; white-space: nowrap;
+        }
+
+        /* 設定一次完整呼吸循環的總時長為 24 秒 */
+        @keyframes heroBreathe {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        .hero-breathe-anim {
+            /* 總共 24s 完成一次完整的放大與縮小 (12s 放大，12s 縮小) */
+            animation: heroBreathe 24s ease-in-out infinite;
+            will-change: transform; /* 提升手機端動畫效能 */
+        }
+
+        /* 優化：縮窄手機版搜索欄，並推開與左側的距離 */
+        .search-bar-container { flex: 1; max-width: 100px; margin-left: 10px; margin-right: 6px; position: relative; }
+        @media (min-width: 768px) { .search-bar-container { max-width: 220px; margin-left: auto; margin-right: 15px; } }
+        .search-input {
+            width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--brand-sub);
+            border-radius: 20px; padding: 6px 26px 6px 10px; color: var(--brand-accent); 
+            font-size: 16px; /* 強制 16px 徹底防止 iOS 點擊輸入框時自動放大畫面 */ outline: none;
+        }
+        @media (min-width: 768px) { .search-input { padding: 6px 36px 6px 12px; font-size: 16px; } }
+        
+        .search-input::placeholder { font-size: 11px; color: var(--brand-accent); opacity: 0.9; font-weight: 600; }
+
+        .category-card-framed {
+            background-color: var(--brand-nav-dark);
+            border: 0.8px solid var(--brand-accent); 
+            border-radius: 12px; aspect-ratio: 1 / 1;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 10px;
+            font-size: 15px; font-weight: 600; color: var(--brand-accent);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.5); box-sizing: border-box;
+        }
+
+        .img-zoom-container { overflow: hidden; border-radius: 4px; position: relative; }
+        .img-zoom-container img { transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1); }
+
+        .brand-text-compact { padding: 30px 24px; max-width: 650px; margin: 0 auto; text-align: center; color: var(--brand-accent); }
+        .copy-tag { font-size: 9px; letter-spacing: 0.3em; opacity: 0.6; margin-bottom: 0.4rem; display: block; }
+        .copy-main { font-size: 1.25rem; line-height: 1.4; letter-spacing: 0.15em; font-weight: 600; }
+        .copy-sub { font-size: 0.8rem; opacity: 0.8; line-height: 1.6; }
+
+        .btn-full-category-long {
+            position: relative; width: 100%; background-color: var(--brand-accent); color: var(--brand-nav-dark);
+            padding: 16px; text-align: center; letter-spacing: 0.5em; font-weight: 700; 
+            border: 2px solid var(--brand-accent); border-radius: 4px; font-size: 16px; margin-bottom: 25px; 
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2); 
+            font-family: 'Noto Serif TC', serif; display: block; overflow: hidden;
+            /* 添加 !important 強制保護交互動畫，防止被 AOS 出場動畫庫覆蓋導致失效 */
+            transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important, box-shadow 0.25s ease !important; 
+        }
+        
+        @media (hover: hover) {
+            .btn-full-category-long:hover { 
+                transform: scale(1.02) !important; 
+                box-shadow: 0 10px 24px rgba(0,0,0,0.3) !important; 
+            }
+        }
+        
+        .btn-full-category-long:active { 
+            transform: scale(0.93) !important; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1) !important; 
+        } 
+
+        .sticky-sub-nav {
+            position: sticky; top: 64px; z-index: 900;
+            background-color: var(--brand-nav-dark);
+            padding: 0; 
+            border-bottom: 1px solid var(--brand-sub);
+        }
+
+        .sub-nav-categories { 
+            display: flex; overflow-x: auto; white-space: nowrap; padding: 4px 15px; gap: 8px; scrollbar-width: none; 
+        }
+        .sub-nav-categories::-webkit-scrollbar { display: none; }
+
+        .sub-nav-item {
+            font-size: 16px; color: var(--brand-accent); opacity: 0.6; padding: 4px 18px; border-radius: 6px; 
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; display: inline-block; flex-shrink: 0;
+        }
+        .sub-nav-item:hover, .sub-nav-item.active { opacity: 1; font-weight: 700; }
+        .sub-nav-item.active { background-color: var(--brand-accent); color: var(--brand-nav-dark); }
+
+        /* 詳情頁 3:4 主圖 & 吸附感 */
+        .carousel-main-container {
+            position: relative; width: 100%; aspect-ratio: 3 / 4;
+            border-radius: 4px; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+
+        .carousel-track {
+            display: flex; width: 100%; height: 100%; overflow-x: auto;
+            scroll-snap-type: x mandatory; scrollbar-width: none;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        .carousel-track > div { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: center; }
+
+        .arrow-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 36px; height: 36px; background: rgba(0,0,0,0.3); backdrop-filter: blur(8px);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            z-index: 20; color: var(--brand-accent); border: 1px solid rgba(235, 183, 28, 0.2);
+            transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .arrow-btn:active {
+            transform: translateY(-50%) scale(0.85) !important;
+        }
+
+        .page-counter {
+            position: absolute; bottom: 15px; right: 15px; background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px); padding: 4px 14px; border-radius: 20px; font-size: 14px; z-index: 20;
+        }
+
+        .bottom-thumbnail-bar {
+            display: flex; gap: 10px; margin-top: 15px; width: 100%; justify-content: center;
+        }
+        .thumb-item { flex: 0 0 60px; aspect-ratio: 1/1; border-radius: 4px; opacity: 0.4; transition: 0.3s; cursor: pointer; }
+        .thumb-item.active { opacity: 1; box-shadow: 0 0 0 2px var(--brand-accent); }
+
+        .footer-highlight-text { font-size: 14px; font-weight: 400; letter-spacing: 0.15em; line-height: 2; color: var(--brand-accent); }
+        @media (min-width: 768px) { .footer-highlight-text { font-size: 18px; letter-spacing: 0.25em; } }
+        
+        .view-content { transition: opacity 0.3s ease; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        .golden-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent 5%, var(--brand-accent) 50%, transparent 95%); margin: 30px 0 15px; opacity: 0.6; }
+
+        /* 聯繫我：統一風格按鈕 */
+        .contact-btn {
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+            width: 100%; padding: 1.25rem 0; border: 1.5px solid var(--brand-accent);
+            border-radius: 9999px; font-weight: 700; letter-spacing: 0.2em; font-size: 14px;
+            background: rgba(255, 255, 255, 0.05); color: var(--brand-accent);
+        }
+        .contact-btn svg { width: 22px; height: 22px; fill: currentColor; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 頂部導覽 -->
+    <nav class="sticky-nav h-16 flex items-center">
+        <div class="max-w-7xl mx-auto px-4 w-full flex items-center justify-between">
+            <div id="nav-brand-container" class="flex items-center">
+                <div id="nav-brand" class="flex items-center cursor-pointer whitespace-nowrap interact-scale" onclick="showView('home')">
+                    <span class="nav-text-main">魅力夫人</span>
+                </div>
+                <div id="nav-main-links" class="flex items-center">
+                    <div class="nav-vertical-divider"></div>
+                    <button id="nav-all-cat" onclick="showCategory('全部品類')" class="nav-text-main whitespace-nowrap interact-scale">魅力衣櫥</button>
+                </div>
+                
+                <div id="nav-sub-btns" class="hidden flex items-center space-x-4 whitespace-nowrap ml-3">
+                    <button onclick="showView('home')" class="text-[15px] md:text-[17px] tracking-widest font-medium text-[#EBB71C] interact-scale px-1">主頁</button>
+                    <div class="w-[1px] h-4 bg-[#EBB71C]/50"></div>
+                    <button onclick="goBack()" class="text-[15px] md:text-[17px] tracking-widest font-medium text-[#EBB71C] interact-scale px-1">返回</button>
+                </div>
+            </div>
+
+            <div class="flex items-center flex-1 justify-end">
+                <div class="search-bar-container">
+                    <input type="text" id="global-search" class="search-input" placeholder="搜尋..." onkeypress="handleEnterSearch(event)">
+                    
+                    <div class="absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center z-10 w-6 h-6">
+                        <div class="interact-scale p-1 flex items-center justify-center" onclick="triggerSearch()">
+                            <svg class="w-4 h-4 text-[#EBB71C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width: 16px; height: 16px;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative z-[100001]">
+                    <button onclick="showContact()" class="text-[11px] md:text-sm border border-[#EBB71C] px-2.5 py-1.5 rounded-full uppercase tracking-widest font-bold bg-[#EBB71C] text-[#583C6C] shadow-md whitespace-nowrap interact-scale ml-1 md:ml-2">聯繫我們</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mt-16 pb-8">
+        <!-- [ 1. 首頁視圖：完美恢復原始板塊與動畫 ] -->
+        <div id="view-home" class="view-content">
+            <!-- 板塊 1：形象主圖 -->
+            <section class="max-w-5xl mx-auto px-4 pt-4 text-center" data-aos="fade-up" data-aos-delay="0">
+                <div class="ratio-16-9 hero-shadow-box">
+                    <img src="https://i.postimg.cc/MHLFk4zx/Chat-GPT-Image-2026nian5yue6ri-18-18-02.png" class="w-full hero-breathe-anim">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <div class="flex flex-col items-center">
+                            <h2 class="text-3xl md:text-7xl art-title-aligned mb-3" data-aos="fade-up" data-aos-delay="50">魅力夫人</h2>
+                            <p class="hero-sub-text" data-aos="fade-up" data-aos-delay="100">穿魅力夫人‧做魅力女人</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 板塊 2：品牌簡介 -->
+            <section class="brand-text-compact" data-aos="fade-up" data-aos-delay="50">
+                <span class="copy-tag">ABOUT US</span>
+                <p class="copy-main font-medium">「新中式 ‧ 高級日常」</p>
+                <p class="copy-sub text-xs">讓成熟之美，無需張揚，自在衣間。</p>
+            </section>
+
+            <!-- 板塊 3：新品上新 -->
+            <section class="max-w-5xl mx-auto px-4 py-1" data-aos="fade-up" data-aos-delay="50">
+                <div onclick="showCategory('新品款')" class="img-zoom-container relative h-28 md:h-52 shadow-xl flex items-center justify-center group interact-scale w-full">
+                    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600" class="absolute inset-0 w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 bg-black/40"></div>
+                    <div class="relative z-10 text-center px-4 w-full">
+                        <h3 class="text-lg md:text-4xl tracking-[0.4em] font-light text-[#EBB71C]">新品上新 ‧ NEW ARRIVAL</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 板塊 4：設計理念 -->
+            <section class="brand-text-compact" data-aos="fade-up" data-aos-delay="50">
+                <span class="copy-tag">DESIGN CONCEPT</span>
+                <p class="copy-main font-medium">「東方為魂 ‧ 簡約為形」</p>
+                <p class="copy-sub text-xs">以精緻線條勾勒氣韻，盡顯從容雅致。</p>
+            </section>
+
+            <!-- 板塊 5：三大核心專欄 -->
+            <section class="max-w-5xl mx-auto px-4 py-8">
+                <div class="grid grid-cols-3 gap-3 md:gap-8">
+                    <div onclick="showCategory('定制款')" class="group flex flex-col items-center" data-aos="fade-up" data-aos-delay="50">
+                        <div class="img-zoom-container aspect-[3/4] shadow-lg w-full interact-scale"><img src="https://images.unsplash.com/photo-1598559069352-3d8437b0d42c?w=600" class="w-full h-full object-cover"></div>
+                        <h3 class="text-center mt-4 text-[18px] md:text-4xl tracking-widest font-bold text-[#EBB71C] whitespace-nowrap">「定制款」</h3>
+                    </div>
+                    <div onclick="showCategory('特惠款')" class="group flex flex-col items-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="img-zoom-container aspect-[3/4] shadow-lg w-full interact-scale"><img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=600" class="w-full h-full object-cover"></div>
+                        <h3 class="text-center mt-4 text-[18px] md:text-4xl tracking-widest font-bold text-[#EBB71C] whitespace-nowrap">「特惠款」</h3>
+                    </div>
+                    <div onclick="showView('lookbook')" class="group flex flex-col items-center" data-aos="fade-up" data-aos-delay="150">
+                        <div class="img-zoom-container aspect-[3/4] shadow-lg w-full interact-scale"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600" class="w-full h-full object-cover"></div>
+                        <h3 class="text-center mt-4 text-[18px] md:text-4xl tracking-widest font-bold text-[#EBB71C] whitespace-nowrap">「穿搭展示」</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 板塊 6：魅力衣櫥入口 -->
+            <section id="all-categories-section" class="max-w-5xl mx-auto px-4 py-12">
+                <div class="flex items-center justify-between mb-8" data-aos="fade-up" data-aos-delay="50">
+                    <h3 class="text-2xl md:text-4xl tracking-[0.3em] font-bold text-[#EBB71C]">魅力衣櫥</h3>
+                    <div class="flex-grow h-[1px] bg-[#EBB71C]/20 ml-6"></div>
+                </div>
+                
+                <button onclick="showCategory('全部品類')" class="btn-full-category-long" data-aos="fade-up" data-aos-delay="50">全部品類</button>
+                <div class="grid grid-cols-3 gap-4 md:gap-8" data-aos="fade-up" data-aos-delay="100">
+                    <div onclick="showCategory('背心款')" class="category-card-framed interact-scale">背心款</div>
+                    <div onclick="showCategory('裙褲款')" class="category-card-framed interact-scale">裙褲款</div>
+                    <div onclick="showCategory('外套款')" class="category-card-framed interact-scale">外套款</div>
+                    <div onclick="showCategory('禮服款')" class="category-card-framed interact-scale">禮服款</div>
+                    <div onclick="showCategory('旗袍款')" class="category-card-framed interact-scale">旗袍款</div>
+                    <div onclick="showCategory('內搭款')" class="category-card-framed interact-scale">內搭款</div>
+                    <div onclick="showCategory('洋裝款')" class="category-card-framed interact-scale">洋裝款</div>
+                    <div onclick="showCategory('外披款')" class="category-card-framed interact-scale">外披款</div>
+                    <div onclick="showCategory('配飾')" class="category-card-framed interact-scale">配飾</div>
+                </div>
+            </section>
+
+            <!-- 板塊 7：頁腳文字 -->
+            <footer class="max-w-5xl mx-auto px-4 py-16 text-center border-t border-[#EBB71C]/10" data-aos="fade-up" data-aos-delay="50">
+                <p class="footer-highlight-text text-[#EBB71C] mb-12">
+                    <span class="inline-block whitespace-nowrap">慢一點 ‧ 精一點</span><br>
+                    <span class="inline-block whitespace-nowrap mt-2">做您衣櫥裏最值得珍藏的東方風骨</span>
+                </p>
+                
+                <div class="opacity-40 text-[9px] md:text-xs tracking-widest leading-relaxed flex flex-col items-center">
+                    <span class="whitespace-nowrap">© 2026 魅力夫人. ALL RIGHTS RESERVED.</span>
+                    <span class="whitespace-nowrap mt-1">本品牌所有款式均為原創設計，嚴禁抄襲仿版、盜圖復刻，侵權必究。</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- [ 2. 分類/搜尋 子頁面 ] -->
+        <div id="view-category" class="view-content hidden min-h-screen flex flex-col">
+            <div class="sticky-sub-nav"><div id="sub-category-nav" class="sub-nav-categories no-scrollbar"></div></div>
+            <div class="px-4 py-8 max-w-7xl mx-auto text-[#EBB71C] w-full flex-grow">
+                <div id="match-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-12"></div>
+                
+                <div id="search-divider-area" class="hidden">
+                    <div id="search-error-msg" class="text-center py-10 italic hidden">抱歉，沒找到您輸入的商品</div>
+                    <div class="golden-divider"></div>
+                    <div class="text-center text-xs tracking-widest opacity-50 mb-8 uppercase">為您推薦其他商品</div>
+                </div>
+                <div id="product-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-12"></div>
+            </div>
+            
+            <footer class="py-10 text-center w-full mt-auto">
+                <div class="opacity-40 text-[9px] md:text-xs tracking-widest leading-relaxed flex flex-col items-center">
+                    <span class="whitespace-nowrap">© 2026 魅力夫人. ALL RIGHTS RESERVED.</span>
+                    <span class="whitespace-nowrap mt-1">本品牌所有款式均為原創設計，嚴禁抄襲仿版、盜圖復刻，侵權必究。</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- [ 3. 詳情頁 ] -->
+        <div id="view-detail" class="view-content hidden px-4 py-8 flex flex-col min-h-screen">
+            <div class="max-w-5xl mx-auto flex flex-col gap-6 flex-grow w-full">
+                <div class="detail-main-stage">
+                    <div class="carousel-main-container">
+                        
+                        <button onclick="scrollCarousel(-1)" class="arrow-btn interact-scale" style="left:10px;"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7" stroke-width="3"/></svg></button>
+                        <button onclick="scrollCarousel(1)" class="arrow-btn interact-scale" style="right:10px;"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-width="3"/></svg></button>
+                        <div id="page-indicator" class="page-counter"></div>
+                        <div id="carousel-track" class="carousel-track"></div>
+                    </div>
+                    <div id="bottom-thumbs" class="bottom-thumbnail-bar"></div>
+                </div>
+                <div class="text-center space-y-4">
+                    <h2 id="detail-title" class="text-2xl font-light tracking-widest mt-2">產品名稱</h2>
+                    <p id="detail-cat-tag" class="text-[10px] tracking-[0.2em] font-bold uppercase opacity-50">Collection</p>
+                    <p class="text-2xl md:text-3xl font-light italic tracking-widest mt-2 text-[#EBB71C]">TWD <span id="detail-price">0,000</span></p>
+                </div>
+            </div>
+            
+            <footer class="py-10 text-center w-full mt-auto">
+                <div class="opacity-40 text-[9px] md:text-xs tracking-widest leading-relaxed flex flex-col items-center">
+                    <span class="whitespace-nowrap">© 2026 魅力夫人. ALL RIGHTS RESERVED.</span>
+                    <span class="whitespace-nowrap mt-1">本品牌所有款式均為原創設計，嚴禁抄襲仿版、盜圖復刻，侵權必究。</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- [ 4. 聯繫我們 ] -->
+        <div id="view-contact" class="view-content hidden min-h-[calc(100vh-64px)] flex flex-col items-center px-6 pt-24 md:pt-32">
+            <div class="max-w-md w-full text-center space-y-10 flex-grow" data-aos="fade-up">
+                <div class="space-y-2">
+                    <h2 class="text-3xl font-light tracking-[0.4em]">聯繫我們</h2>
+                </div>
+
+                <div class="space-y-4 w-full">
+                    <a href="https://lin.ee/Xh2RUW3" target="_blank" rel="noopener noreferrer" class="contact-btn interact-scale block text-center w-full">
+                        <div class="flex items-center justify-center gap-3">
+                            <svg viewBox="0 0 24 24"><path d="M24 10.3c0-4.6-5.4-8.3-12-8.3S0 5.7 0 10.3c0 4.1 4.3 7.5 10.1 8.2.4.1.9.4 1 .9.1.5.1 1.2 0 1.9-.1.4-.4 1.7-.5 2.1 0 .2.1.4.3.4s.4-.1.6-.3c.4-.4 4.5-5.2 6.1-7.1 4.3-1.4 6.4-3.7 6.4-6.1z"/></svg>
+                            <span>LINE 官方帳號</span>
+                        </div>
+                    </a>
+                    
+                    <a href="https://line.me/ti/p/LhLStJ64CM" target="_blank" rel="noopener noreferrer" class="contact-btn interact-scale block text-center w-full">
+                        <div class="flex items-center justify-center gap-3">
+                            <svg viewBox="0 0 24 24"><path d="M24 10.3c0-4.6-5.4-8.3-12-8.3S0 5.7 0 10.3c0 4.1 4.3 7.5 10.1 8.2.4.1.9.4 1 .9.1.5.1 1.2 0 1.9-.1.4-.4 1.7-.5 2.1 0 .2.1.4.3.4s.4-.1.6-.3c.4-.4 4.5-5.2 6.1-7.1 4.3-1.4 6.4-3.7 6.4-6.1z"/></svg>
+                            <span>LINE 好友聯繫</span>
+                        </div>
+                    </a>
+
+                    <a href="https://www.facebook.com/zhou.wan.er.758745?" target="_blank" rel="noopener noreferrer" class="contact-btn interact-scale block text-center w-full">
+                        <div class="flex items-center justify-center gap-3">
+                            <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.03 4.41 11.02 10.12 11.92v-8.43H7.06v-3.49h3.06V9.41c0-3.03 1.8-4.7 4.56-4.7 1.32 0 2.7.24 2.7.24v2.97h-1.52c-1.5 0-1.97.93-1.97 1.89v2.26h3.35l-.53 3.49h-2.82v8.43C19.59 23.09 24 18.1 24 12.07z"/></svg>
+                            <span>Facebook 官方專頁</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="pt-10 border-t border-white/10 w-full flex flex-col items-center">
+                    <div class="interact-scale flex items-center justify-center gap-3 cursor-pointer py-3 px-6 rounded-xl bg-white/5 border border-[#EBB71C]/30 shadow-lg" onclick="copyPhone('0979097318')">
+                        <span class="text-xl md:text-2xl font-light tracking-[0.2em] text-[#EBB71C]">電話：0979 097 318</span>
+                        <svg class="w-5 h-5 opacity-60 text-[#EBB71C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <span id="copy-toast" class="text-[11px] text-[#EBB71C] opacity-0 transition-opacity duration-300 mt-3 tracking-widest">已複製到剪貼簿</span>
+                </div>
+            </div>
+            
+            <footer class="py-10 text-center w-full mt-auto">
+                <div class="opacity-40 text-[9px] md:text-xs tracking-widest leading-relaxed flex flex-col items-center">
+                    <span class="whitespace-nowrap">© 2026 魅力夫人. ALL RIGHTS RESERVED.</span>
+                    <span class="whitespace-nowrap mt-1">本品牌所有款式均為原創設計，嚴禁抄襲仿版、盜圖復刻，侵權必究。</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- [ 5. 穿搭展示 ] -->
+        <div id="view-lookbook" class="view-content hidden min-h-screen px-4 py-12 flex flex-col">
+            <div class="max-w-3xl mx-auto space-y-12 flex-grow w-full">
+                <h2 class="text-center text-3xl font-light tracking-[0.6em] mb-4 text-[#EBB71C]">穿搭展示 ‧ LOOKBOOK</h2>
+                <div class="space-y-8" data-aos="fade-up">
+                    <div class="img-zoom-container shadow-2xl rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200" class="w-full aspect-[4/5] object-cover">
+                    </div>
+                    <div class="text-center space-y-4 px-4">
+                        <p class="text-xl tracking-widest font-medium">墨染旗袍 ‧ 春日雅集</p>
+                        <p class="text-sm opacity-70 leading-loose">將東方山水揉入衣褶，選用高品質桑蠶絲與手工盤扣。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="py-10 text-center w-full mt-auto">
+                <div class="opacity-40 text-[9px] md:text-xs tracking-widest leading-relaxed flex flex-col items-center">
+                    <span class="whitespace-nowrap">© 2026 魅力夫人. ALL RIGHTS RESERVED.</span>
+                    <span class="whitespace-nowrap mt-1">本品牌所有款式均為原創設計，嚴禁抄襲仿版、盜圖復刻，侵權必究。</span>
+                </div>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        function showView(viewId) {
+            const homeView = document.getElementById('view-home');
+            if (viewId === 'home' && !homeView.classList.contains('hidden')) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+            document.querySelectorAll('.view-content').forEach(v => v.classList.add('hidden'));
+            
+            const target = document.getElementById(`view-${viewId}`);
+            if(target) target.classList.remove('hidden');
+            
+            const brand = document.getElementById('nav-brand'), mainLinks = document.getElementById('nav-main-links'), sub = document.getElementById('nav-sub-btns');
+            
+            if (viewId === 'home') { 
+                brand.classList.remove('hidden'); mainLinks.classList.remove('hidden'); sub.classList.add('hidden');
+                
+                document.querySelectorAll('#view-home [data-aos]').forEach(el => el.classList.remove('aos-animate'));
+                setTimeout(() => { if(typeof AOS !== 'undefined') { AOS.refresh(); } }, 50);
+            } else { 
+                brand.classList.add('hidden'); mainLinks.classList.add('hidden'); sub.classList.remove('hidden'); 
+            }
+            window.scrollTo(0, 0); if(historyStack[historyStack.length-1] !== viewId) historyStack.push(viewId);
+        }
+
+        function triggerSearch() {
+            const query = document.getElementById('global-search').value.trim().toLowerCase();
+            if (!query) return;
+            currentCategory = '全部品類'; renderSubNav(); showView('category');
+            
+            const matchList = document.getElementById('match-list'), productList = document.getElementById('product-list'), dividerArea = document.getElementById('search-divider-area'), errorMsg = document.getElementById('search-error-msg');
+            matchList.innerHTML = ''; productList.innerHTML = ''; dividerArea.classList.remove('hidden');
+            
+            // 修復：優化搜尋演算法為精準子字串比對，防止搜單字出現全站商品
+            const matched = myProducts.filter(p => 
+                p.title.toLowerCase().includes(query) || 
+                p.categories.some(cat => cat.toLowerCase().includes(query))
+            );
+            const matchedIds = matched.map(m => m.id); 
+            
+            const others = myProducts.filter(p => !matchedIds.includes(p.id));
+            
+            if (matched.length === 0) { 
+                errorMsg.classList.remove('hidden'); 
+                renderProducts(myProducts, productList); 
+            } else { 
+                errorMsg.classList.add('hidden'); 
+                renderProducts(matched, matchList); 
+                renderProducts(others, productList); 
+            }
+        }
+
+        function showCategory(name) {
+            currentCategory = name; renderSubNav();
+            const matchList = document.getElementById('match-list'), productList = document.getElementById('product-list'), dividerArea = document.getElementById('search-divider-area');
+            matchList.innerHTML = ''; productList.innerHTML = ''; dividerArea.classList.add('hidden');
+            
+            const filtered = myProducts.filter(p => name === '全部品類' || p.categories.includes(name));
+            
+            renderProducts(filtered, productList); showView('category');
+        }
+
+        function renderSubNav() {
+            const container = document.getElementById('sub-category-nav');
+            if(!container) return;
+            container.innerHTML = categories.map(cat => `<span id="sub-nav-${cat}" class="sub-nav-item interact-scale ${cat === currentCategory ? 'active' : ''}" onclick="showCategory('${cat}')">${cat}</span>`).join('');
+            const activeItem = document.getElementById(`sub-nav-${currentCategory}`);
+            if (activeItem) container.scrollTo({ left: activeItem.offsetLeft - 15, behavior: 'smooth' });
+        }
+
+        function showContact() { showView('contact'); }
+
+        function renderProducts(items, container) {
+            // 修復：從原本的 innerHTML += 升級為 map().join()，防止數千件商品導致網頁當機！
+            container.innerHTML = items.map(p => `
+                <div class="flex flex-col space-y-4 interact-scale" onclick="showRealDetail(${p.id})">
+                    <div class="aspect-[3/4] overflow-hidden border border-[#EBB71C]/10 rounded-sm shadow-xl">
+                        <!-- 修復：加入 loading="lazy" 防止大量商品一次加載耗盡網路流量！ -->
+                        <img src="${p.images[0]}" loading="lazy" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-center text-[#EBB71C]">
+                        <p class="text-[13px] tracking-widest font-light">${p.title}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showRealDetail(id) {
+            const p = myProducts.find(i => i.id === id); if(!p) return;
+            document.getElementById('detail-title').innerText = p.title;
+            
+            document.getElementById('detail-cat-tag').innerText = p.categories.join(' ‧ ');
+            document.getElementById('detail-price').innerText = p.price;
+            
+            const track = document.getElementById('carousel-track');
+            track.innerHTML = p.images.map(img => `<div><img src="${img}" loading="lazy" class="w-full h-full object-cover"></div>`).join('');
+            
+            const bottomBar = document.getElementById('bottom-thumbs');
+            
+            bottomBar.innerHTML = p.images.map((img, idx) => `<div id="thumb-${idx}" class="thumb-item interact-scale" onclick="jumpToSlide(${idx})"><img src="${img}" loading="lazy" class="w-full h-full object-cover"></div>`).join('');
+            
+            track.scrollLeft = 0; updateDetailActiveState(0, p.images.length);
+            track.onscroll = () => { const index = Math.round(track.scrollLeft / track.offsetWidth); updateDetailActiveState(index, p.images.length); };
+            
+            showView('detail');
+        }
+
+        function jumpToSlide(idx) { const track = document.getElementById('carousel-track'); track.scrollTo({ left: idx * track.offsetWidth, behavior: 'smooth' }); }
+        
+        function updateDetailActiveState(index, total) {
+            const indicator = document.getElementById('page-indicator');
+            indicator.innerHTML = `<span style="color:var(--brand-accent)">${index + 1}</span> <span style="opacity:0.3">/</span> <span style="opacity:0.6">${total}</span>`;
+            document.querySelectorAll('.thumb-item').forEach(el => el.classList.remove('active'));
+            const currentThumb = document.getElementById(`thumb-${index}`); if (currentThumb) currentThumb.classList.add('active');
+        }
+
+        function scrollCarousel(dir) { const track = document.getElementById('carousel-track'); track.scrollBy({ left: dir * track.offsetWidth, behavior: 'smooth' }); }
+        function goBack() { if (historyStack.length > 1) { historyStack.pop(); const last = historyStack.pop(); showView(last); } else { showView('home'); } }
+        function handleEnterSearch(e) { if (e.key === 'Enter') triggerSearch(); }
+        
+        function copyPhone(text) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        window.onload = () => { 
+            if(typeof AOS !== 'undefined') { AOS.init({ duration: 300, offset: 0, mirror: true, easing: 'ease-out-quad' }); }
+            document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+            console.log("魅力夫人子頁模板定稿修復版啟動"); 
+        };
+    </script>
+</body>
+</html>
